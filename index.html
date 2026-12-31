@@ -42,6 +42,12 @@
   .ela{align-self:flex-start;background:var(--suave);color:#241a1d;border-bottom-left-radius:6px}
   .hora{font:500 10px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.1em;opacity:.55;margin-top:6px;display:block}
   .reac{font-size:13px;margin-top:6px;display:block}
+  .balao.semfundo{padding:6px 6px 10px}
+  .media-balao{position:relative;border-radius:14px;overflow:hidden;width:170px;background:#1a0f12}
+  .media-balao img{display:block;width:100%;height:auto}
+  .vid-selo{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.62);color:#fff;border-radius:999px;
+    padding:3px 8px;font:500 11px/1 ui-sans-serif,system-ui,sans-serif}
+
   .galeria{display:grid;gap:14px;margin-top:20px}
   figure{margin:0;border-radius:22px;overflow:hidden;background:#2a1a20;box-shadow:0 24px 60px rgba(0,0,0,.35)}
   figure img,figure video{display:block;width:100%;height:auto}
@@ -94,7 +100,7 @@
       <div class="balao ele">Seria pedir muito poder vê-lo todos os dias? 😊<span class="hora">17:50</span></div>
       <div class="balao ele">Assim tenho sempre o mais recente<span class="hora">17:50</span></div>
       <div class="balao ela">Agora falta uma foto tua<span class="hora">18:37</span></div>
-      <div class="balao ele">Vídeo · 0:13<span class="hora">13:45</span><span class="reac">❤️</span></div>
+      <div class="balao ele semfundo"><div class="media-balao"><img data-src="th_vm.jpg" alt=""><span class="vid-selo">▶ 0:07</span></div><span class="hora">13:45</span><span class="reac">❤️</span></div>
       <div class="balao ela">Que gato lindo<span class="hora">13:45</span><span class="reac">🥹🥹🥹</span></div>
       <div class="balao ela">Já te disse que te adoro muito?<span class="reac">❤️</span></div>
     </div>
@@ -111,7 +117,7 @@
         <figure><img data-src="f5.jpg" alt=""><figcaption>Tu, no vermelho</figcaption></figure>
       </div>
       <figure><img data-src="f4.jpg" alt=""><figcaption>A cascata</figcaption></figure>
-      <figure><video data-src="vm.mp4" muted playsinline loop preload="none"></video><figcaption>O vídeo que ela mandou</figcaption></figure>
+      <figure><video data-src="vm.mp4" muted playsinline loop preload="none"></video><figcaption>O teu vídeo — «Que gato lindo»</figcaption></figure>
     </div>
   </section>
 
@@ -212,7 +218,7 @@ async function carregar(){
       if(el.id === 'tvStill'){ /* n/a */ }
     }catch(e){}
   }
-  $('tvStill').src = await url('f1.jpg');
+  $('tvStill').src = await url('th_vf.jpg');
   const vm = document.querySelector('video[data-src="vm.mp4"]');
   if(vm){
     const io = new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ vm.muted=true; vm.play().catch(()=>{});} else vm.pause(); }), {threshold:.4});
