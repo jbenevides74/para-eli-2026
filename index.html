@@ -222,17 +222,23 @@ async function carregar(){
   $('tvStill').src = await url('th_vf.jpg');
   const vm = document.querySelector('video[data-src="vm.mp4"]');
   if(vm){
-    const io = new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ vm.muted=true; vm.play().catch(()=>{});} else vm.pause(); }), {threshold:.4});
+    const io = new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ vm.muvm.muted=false; vm.volume=1; vm.play().catch(()=>{});} else vm.pause(); }), {threshold:.4});
     io.observe(vm);
   }
 }
 $('tvPlay').onclick = async ()=>{
   try{
     if(!cache['vf.mp4']) cache['vf.mp4'] = URL.createObjectURL(await decifrar('vf.mp4'));
-    $('tvFilme').src = cache['vf.mp4'];
+    const f = $('tvFilme');
+    f.src = cache['vf.mp4'];
+    f.muted = false;          // o som tem de vir ligado: o clique e a autorizacao
+    f.volume = 1;
+    f.setAttribute('playsinline','');
     $('tvEcra').classList.add('on');
     $('tvPlay').style.display = 'none';
-    $('tvFilme').play().catch(()=>{});
+    // esperar que o browser saiba que ha som, para nao arrancar calado
+    await new Promise(r=>{ if(f.readyState>=1) return r(); f.addEventListener('loadedmetadata', r, {once:true}); setTimeout(r, 2500); });
+    try{ await f.play(); }catch(e){ f.muted = true; await f.play().catch(()=>{}); }
   }catch(e){}
 };
 </script>
